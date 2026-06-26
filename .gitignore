@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Generated artifacts
+outputs/
+outbox/
+store/ledger.json
+data/processed/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

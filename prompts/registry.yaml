@@ -1,0 +1,24 @@
+# Prompt version registry.
+# `active` selects which prompt file llm_service loads. The active version is
+# stamped into every invoice output (source.prompt_version) for audit/repro.
+
+active: "1.1.0"
+
+prompts:
+  extraction:
+    "1.1.0":
+      file: extraction/v1.1.0.md
+      date: "2026-06-25"
+      changelog: >
+        vendor_name must be the COMPLETE entity name from the header (incl. legal
+        suffix + parenthetical brand, e.g. "functional software, inc. (sentry)"),
+        not a brand shorthand. Fixes Sentry mis-matching the Approved Supplier List
+        on the first full real run (extracted "sentry" -> score 35 -> false
+        REVIEW_NEW_VENDOR_SE).
+    "1.0.0":
+      file: extraction/v1.0.0.md
+      date: "2026-06-25"
+      changelog: >
+        Initial master extraction+normalization prompt. Field-label agnostic,
+        ISO date/currency normalization, lowercase names, receipt/paid handling,
+        per-field confidence, never-invent rule.

@@ -1,0 +1,11 @@
+# Core runtime
+google-genai>=1.0.0      # Gemini SDK (from google import genai)
+pydantic>=2.5            # schema / structured data contract
+python-dotenv>=1.0       # load .env
+rapidfuzz>=3.0           # fuzzy vendor matching
+PyYAML>=6.0              # prompt registry
+rich>=13.0              # console run report (optional, gracefully degrades)
+
+# Tooling
+openpyxl>=3.1           # only used to (re)generate approved_suppliers.json from the .xlsx
+pytest>=8.0             # offline test suite

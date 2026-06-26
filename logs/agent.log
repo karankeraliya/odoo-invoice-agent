@@ -1,0 +1,509 @@
+2026-06-26 10:43:59,944 DEBUG   agent.logging_setup: File logging -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\logs\agent.log
+2026-06-26 10:43:59,944 INFO    agent.main: === invoice-agent run starting ===
+2026-06-26 10:43:59,945 INFO    agent.config: LLM: model=gemini-3.1-pro-preview fallback=gemini-3-flash-preview
+2026-06-26 10:43:59,945 INFO    agent.config: LLM: GEMINI_API_KEY=AIzaSy...kPcs (39 chars) present=True
+2026-06-26 10:43:59,945 DEBUG   agent.config: Retry: max_retries=3 base_delay=2.0s max_repair_attempts=1
+2026-06-26 10:43:59,945 DEBUG   agent.config: Thresholds: confidence=0.8 fuzzy_match=88.0 fuzzy_floor=70.0 arith_tol=0.05
+2026-06-26 10:43:59,945 INFO    agent.config: Odoo: configured=True url=http://localhost:8069 db=huma user=admin password=<set, 5 chars> post_bills=False
+2026-06-26 10:43:59,945 DEBUG   agent.config: Paths: inbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox outputs=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs outbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox ledger=D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json suppliers=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 10:43:59,954 INFO    agent.llm_service: LLMService ready: prompt v1.1.0 (4192 chars)
+2026-06-26 10:43:59,956 DEBUG   agent.ledger: Ledger loaded: 5 entr(ies) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json
+2026-06-26 10:43:59,956 INFO    agent.main: Mode: SINGLE (01_AWS.pdf) - 1 invoice(s) to process
+2026-06-26 10:43:59,956 INFO    agent.main: Processing 01_AWS.pdf (sha256=6936c180372e..., 3133 bytes)
+2026-06-26 10:43:59,956 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 10:43:59,956 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 10:44:03,072 INFO    agent.gemini_service: Creating Gemini client with key=AIzaSy...kPcs (39 chars)
+2026-06-26 10:44:04,973 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=3133 bytes, prompt=4192 chars)
+2026-06-26 10:44:04,973 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 10:44:04,976 DEBUG   httpcore.connection: connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-06-26 10:44:05,112 DEBUG   httpcore.connection: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000128152C7990>
+2026-06-26 10:44:05,113 DEBUG   httpcore.connection: start_tls.started ssl_context=<ssl.SSLContext object at 0x0000012811AA47A0> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-06-26 10:44:05,191 DEBUG   httpcore.connection: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001281538CC10>
+2026-06-26 10:44:05,193 DEBUG   httpcore.http11: send_request_headers.started request=<Request [b'POST']>
+2026-06-26 10:44:05,194 DEBUG   httpcore.http11: send_request_headers.complete
+2026-06-26 10:44:05,195 DEBUG   httpcore.http11: send_request_body.started request=<Request [b'POST']>
+2026-06-26 10:44:05,196 DEBUG   httpcore.http11: send_request_body.complete
+2026-06-26 10:44:05,196 DEBUG   httpcore.http11: receive_response_headers.started request=<Request [b'POST']>
+2026-06-26 10:44:20,258 DEBUG   httpcore.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 26 Jun 2026 05:14:20 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=15009'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-06-26 10:44:20,261 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 10:44:20,262 DEBUG   httpcore.http11: receive_response_body.started request=<Request [b'POST']>
+2026-06-26 10:44:20,273 DEBUG   httpcore.http11: receive_response_body.complete
+2026-06-26 10:44:20,273 DEBUG   httpcore.http11: response_closed.started
+2026-06-26 10:44:20,274 DEBUG   httpcore.http11: response_closed.complete
+2026-06-26 10:44:20,282 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s)
+2026-06-26 10:44:20,293 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 10:44:20,293 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 10:44:20,294 INFO    agent.main: 01_AWS.pdf: extracted vendor='amazon web services emea sarl' invoice='EUINGB26-2041785' total=3072.24 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 10:44:20,304 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 10:44:20,305 INFO    agent.suppliers: Vendor match: 'amazon web services emea sarl' -> matched 'Amazon Web Services EMEA SARL' (score 100.0, status=Approved, approved=True)
+2026-06-26 10:44:20,306 DEBUG   agent.suppliers: Consistency check vs supplier 'Amazon Web Services EMEA SARL' (expected currency=USD)
+2026-06-26 10:44:20,307 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Charged to card ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 10:44:20,307 WARNING agent.main: 01_AWS.pdf: duplicate detected (previously: 01_AWS.pdf)
+2026-06-26 10:44:20,308 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 10:44:20,308 INFO    agent.main: 01_AWS.pdf: decision=REVIEW_DUPLICATE (Invoice 'EUINGB26-2041785' from this vendor was already entered (previously: 01_AWS.pdf).)
+2026-06-26 10:44:20,314 DEBUG   agent.main: 01_AWS.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\01_AWS.json
+2026-06-26 10:44:20,319 DEBUG   agent.report: Wrote run report -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\run_report.json (by_status={'REVIEW_DUPLICATE': 1})
+2026-06-26 10:44:20,319 INFO    agent.main: === run complete: 1 invoice(s), by_status={'REVIEW_DUPLICATE': 1} ===
+2026-06-26 10:44:20,588 DEBUG   httpcore.connection: close.started
+2026-06-26 10:44:20,590 DEBUG   httpcore.connection: close.complete
+2026-06-26 11:03:12,243 DEBUG   agent.logging_setup: File logging -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\logs\agent.log
+2026-06-26 11:03:12,243 INFO    agent.main: === invoice-agent run starting ===
+2026-06-26 11:03:12,243 INFO    agent.config: LLM: model=gemini-3.1-pro-preview fallback=gemini-3-flash-preview
+2026-06-26 11:03:12,245 INFO    agent.config: LLM: GEMINI_API_KEY=AIzaSy...kPcs (39 chars) present=True
+2026-06-26 11:03:12,245 DEBUG   agent.config: Retry: max_retries=3 base_delay=2.0s max_repair_attempts=1
+2026-06-26 11:03:12,245 DEBUG   agent.config: Thresholds: confidence=0.8 fuzzy_match=88.0 fuzzy_floor=70.0 arith_tol=0.05
+2026-06-26 11:03:12,245 INFO    agent.config: Odoo: configured=True url=http://localhost:8069 db=huma user=admin password=<set, 5 chars> post_bills=False
+2026-06-26 11:03:12,245 DEBUG   agent.config: Paths: inbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox outputs=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs outbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox ledger=D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json suppliers=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:03:12,256 INFO    agent.llm_service: LLMService ready: prompt v1.1.0 (4192 chars)
+2026-06-26 11:03:12,258 DEBUG   agent.ledger: Ledger loaded: 5 entr(ies) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json
+2026-06-26 11:03:12,259 INFO    agent.main: Mode: SINGLE (01_AWS.pdf) - 1 invoice(s) to process
+2026-06-26 11:03:12,259 INFO    agent.main: Processing 01_AWS.pdf (sha256=6936c180372e..., 3133 bytes)
+2026-06-26 11:03:12,259 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:03:12,259 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:03:15,269 INFO    agent.gemini_service: Creating Gemini client with key=AIzaSy...kPcs (39 chars)
+2026-06-26 11:03:16,060 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=3133 bytes, prompt=4192 chars)
+2026-06-26 11:03:16,060 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:03:32,044 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:03:32,045 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s)
+2026-06-26 11:03:32,049 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:03:32,049 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:03:32,051 INFO    agent.main: 01_AWS.pdf: extracted vendor='amazon web services emea sarl' invoice='EUINGB26-2041785' total=3072.24 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:03:32,060 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:03:32,060 INFO    agent.suppliers: Vendor match: 'amazon web services emea sarl' -> matched 'Amazon Web Services EMEA SARL' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:03:32,061 DEBUG   agent.suppliers: Consistency check vs supplier 'Amazon Web Services EMEA SARL' (expected currency=USD)
+2026-06-26 11:03:32,061 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Charged to card ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 11:03:32,061 WARNING agent.main: 01_AWS.pdf: duplicate detected (previously: 01_AWS.pdf)
+2026-06-26 11:03:32,061 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:03:32,062 INFO    agent.main: 01_AWS.pdf: decision=REVIEW_DUPLICATE (Invoice 'EUINGB26-2041785' from this vendor was already entered (previously: 01_AWS.pdf).)
+2026-06-26 11:03:32,064 DEBUG   agent.main: 01_AWS.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\01_AWS.json
+2026-06-26 11:03:32,068 DEBUG   agent.report: Wrote run report -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\run_report.json (by_status={'REVIEW_DUPLICATE': 1})
+2026-06-26 11:03:32,068 INFO    agent.main: === run complete: 1 invoice(s), by_status={'REVIEW_DUPLICATE': 1} ===
+2026-06-26 11:36:03,677 DEBUG   agent.logging_setup: File logging -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\logs\agent.log
+2026-06-26 11:36:03,677 INFO    agent.main: === invoice-agent run starting ===
+2026-06-26 11:36:03,677 INFO    agent.config: LLM: model=gemini-3.1-pro-preview fallback=gemini-3-flash-preview
+2026-06-26 11:36:03,677 INFO    agent.config: LLM: GEMINI_API_KEY=AIzaSy...kPcs (39 chars) present=True
+2026-06-26 11:36:03,677 DEBUG   agent.config: Retry: max_retries=3 base_delay=2.0s max_repair_attempts=1
+2026-06-26 11:36:03,677 DEBUG   agent.config: Thresholds: confidence=0.8 fuzzy_match=88.0 fuzzy_floor=70.0 arith_tol=0.05
+2026-06-26 11:36:03,677 INFO    agent.config: Odoo: configured=True url=http://localhost:8069 db=huma user=admin password=<set, 5 chars> post_bills=False
+2026-06-26 11:36:03,677 DEBUG   agent.config: Paths: inbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox outputs=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs outbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox ledger=D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json suppliers=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:36:03,685 INFO    agent.llm_service: LLMService ready: prompt v1.1.0 (4192 chars)
+2026-06-26 11:36:03,685 DEBUG   agent.ledger: Ledger loaded: 5 entr(ies) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json
+2026-06-26 11:36:03,685 INFO    agent.main: Mode: SINGLE (01_AWS.pdf) - 1 invoice(s) to process
+2026-06-26 11:36:03,685 INFO    agent.main: Processing 01_AWS.pdf (sha256=6936c180372e..., 3133 bytes)
+2026-06-26 11:36:03,685 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:36:03,685 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:36:06,174 INFO    agent.gemini_service: Creating Gemini client with key=AIzaSy...kPcs (39 chars)
+2026-06-26 11:36:06,979 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=3133 bytes, prompt=4192 chars)
+2026-06-26 11:36:06,979 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:36:22,708 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:36:22,719 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1933 total=3758
+2026-06-26 11:36:22,724 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:36:22,724 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:36:22,724 INFO    agent.main: 01_AWS.pdf: extracted vendor='amazon web services emea sarl' invoice='EUINGB26-2041785' total=3072.24 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:36:22,741 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:36:22,741 INFO    agent.suppliers: Vendor match: 'amazon web services emea sarl' -> matched 'Amazon Web Services EMEA SARL' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:36:22,741 DEBUG   agent.suppliers: Consistency check vs supplier 'Amazon Web Services EMEA SARL' (expected currency=USD)
+2026-06-26 11:36:22,741 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Charged to card ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 11:36:22,741 WARNING agent.main: 01_AWS.pdf: duplicate detected (previously: 01_AWS.pdf)
+2026-06-26 11:36:22,741 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:36:22,741 INFO    agent.main: 01_AWS.pdf: decision=REVIEW_DUPLICATE (Invoice 'EUINGB26-2041785' from this vendor was already entered (previously: 01_AWS.pdf).)
+2026-06-26 11:36:22,752 DEBUG   agent.main: 01_AWS.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\01_AWS.json
+2026-06-26 11:36:22,758 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:36:22,762 INFO    agent.usage_log: 01_AWS.pdf: tokens in=1825 out=1933 total=3758 cost=0.026846 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:36:22,768 DEBUG   agent.report: Wrote run report -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\run_report.json (by_status={'REVIEW_DUPLICATE': 1})
+2026-06-26 11:36:22,768 INFO    agent.main: === run complete: 1 invoice(s), by_status={'REVIEW_DUPLICATE': 1} ===
+2026-06-26 11:37:44,176 DEBUG   agent.logging_setup: File logging -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\logs\agent.log
+2026-06-26 11:37:44,176 INFO    agent.main: === invoice-agent run starting ===
+2026-06-26 11:37:44,176 INFO    agent.config: LLM: model=gemini-3.1-pro-preview fallback=gemini-3-flash-preview
+2026-06-26 11:37:44,176 INFO    agent.config: LLM: GEMINI_API_KEY=AIzaSy...kPcs (39 chars) present=True
+2026-06-26 11:37:44,176 DEBUG   agent.config: Retry: max_retries=3 base_delay=2.0s max_repair_attempts=1
+2026-06-26 11:37:44,176 DEBUG   agent.config: Thresholds: confidence=0.8 fuzzy_match=88.0 fuzzy_floor=70.0 arith_tol=0.05
+2026-06-26 11:37:44,176 INFO    agent.config: Odoo: configured=True url=http://localhost:8069 db=huma user=admin password=<set, 5 chars> post_bills=False
+2026-06-26 11:37:44,176 DEBUG   agent.config: Paths: inbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox outputs=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs outbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox ledger=D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json suppliers=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:37:44,176 INFO    agent.ingest: Scanned inbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox: 8 PDF(s)
+2026-06-26 11:37:44,279 INFO    agent.llm_service: LLMService ready: prompt v1.1.0 (4192 chars)
+2026-06-26 11:37:44,279 DEBUG   agent.ledger: Ledger loaded: 5 entr(ies) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json
+2026-06-26 11:37:44,279 INFO    agent.main: Mode: INBOX (D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox) - 8 invoice(s) to process
+2026-06-26 11:37:44,284 INFO    agent.main: Processing 01_AWS.pdf (sha256=6936c180372e..., 3133 bytes)
+2026-06-26 11:37:44,284 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:37:44,284 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:37:46,522 INFO    agent.gemini_service: Creating Gemini client with key=AIzaSy...kPcs (39 chars)
+2026-06-26 11:37:47,284 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=3133 bytes, prompt=4192 chars)
+2026-06-26 11:37:47,284 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:38:02,970 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:38:02,973 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1863 total=3688
+2026-06-26 11:38:02,977 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:38:02,977 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:38:02,977 INFO    agent.main: 01_AWS.pdf: extracted vendor='amazon web services emea sarl' invoice='EUINGB26-2041785' total=3072.24 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:38:02,982 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:38:02,982 INFO    agent.suppliers: Vendor match: 'amazon web services emea sarl' -> matched 'Amazon Web Services EMEA SARL' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:38:02,982 DEBUG   agent.suppliers: Consistency check vs supplier 'Amazon Web Services EMEA SARL' (expected currency=USD)
+2026-06-26 11:38:02,984 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Charged to card ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 11:38:02,984 WARNING agent.main: 01_AWS.pdf: duplicate detected (previously: 01_AWS.pdf)
+2026-06-26 11:38:02,984 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:38:02,984 INFO    agent.main: 01_AWS.pdf: decision=REVIEW_DUPLICATE (Invoice 'EUINGB26-2041785' from this vendor was already entered (previously: 01_AWS.pdf).)
+2026-06-26 11:38:02,990 DEBUG   agent.main: 01_AWS.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\01_AWS.json
+2026-06-26 11:38:02,990 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:38:02,993 INFO    agent.usage_log: 01_AWS.pdf: tokens in=1825 out=1863 total=3688 cost=0.026006 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:38:02,993 INFO    agent.main: Processing 02_GoogleCloud.pdf (sha256=798f87fd9b8d..., 2974 bytes)
+2026-06-26 11:38:02,993 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:38:02,993 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:38:02,993 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2974 bytes, prompt=4192 chars)
+2026-06-26 11:38:02,993 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:38:16,575 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:38:16,575 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1581 total=3406
+2026-06-26 11:38:16,575 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:38:16,575 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:38:16,575 INFO    agent.main: 02_GoogleCloud.pdf: extracted vendor='google cloud emea limited' invoice='3920184473' total=3813.8 EUR (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:38:16,582 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:38:16,582 INFO    agent.suppliers: Vendor match: 'google cloud emea limited' -> matched 'Google Cloud EMEA Limited' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:38:16,582 DEBUG   agent.suppliers: Consistency check vs supplier 'Google Cloud EMEA Limited' (expected currency=EUR)
+2026-06-26 11:38:16,582 WARNING agent.main: 02_GoogleCloud.pdf: duplicate detected (previously: 02_GoogleCloud.pdf)
+2026-06-26 11:38:16,583 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:38:16,583 INFO    agent.main: 02_GoogleCloud.pdf: decision=REVIEW_DUPLICATE (Invoice '3920184473' from this vendor was already entered (previously: 02_GoogleCloud.pdf).)
+2026-06-26 11:38:16,586 DEBUG   agent.main: 02_GoogleCloud.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\02_GoogleCloud.json
+2026-06-26 11:38:16,591 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:38:16,594 INFO    agent.usage_log: 02_GoogleCloud.pdf: tokens in=1825 out=1581 total=3406 cost=0.022622 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:38:16,594 INFO    agent.main: Processing 03_Atlassian.pdf (sha256=bf194840eff0..., 2829 bytes)
+2026-06-26 11:38:16,594 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:38:16,594 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:38:16,594 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2829 bytes, prompt=4192 chars)
+2026-06-26 11:38:16,597 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:38:34,109 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:38:34,109 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=2062 total=3887
+2026-06-26 11:38:34,109 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:38:34,109 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:38:34,111 INFO    agent.main: 03_Atlassian.pdf: extracted vendor='atlassian pty ltd' invoice='AT-558210' total=6875.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:38:34,111 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:38:34,111 INFO    agent.suppliers: Vendor match: 'atlassian pty ltd' -> matched 'Atlassian Pty Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:38:34,111 DEBUG   agent.suppliers: Consistency check vs supplier 'Atlassian Pty Ltd' (expected currency=USD)
+2026-06-26 11:38:34,111 WARNING agent.main: 03_Atlassian.pdf: duplicate detected (previously: 03_Atlassian.pdf)
+2026-06-26 11:38:34,115 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:38:34,115 INFO    agent.main: 03_Atlassian.pdf: decision=REVIEW_DUPLICATE (Invoice 'AT-558210' from this vendor was already entered (previously: 03_Atlassian.pdf).)
+2026-06-26 11:38:34,119 DEBUG   agent.main: 03_Atlassian.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\03_Atlassian.json
+2026-06-26 11:38:34,123 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:38:34,128 INFO    agent.usage_log: 03_Atlassian.pdf: tokens in=1825 out=2062 total=3887 cost=0.028394 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:38:34,128 INFO    agent.main: Processing 04_Sentry.pdf (sha256=ba549681992d..., 2821 bytes)
+2026-06-26 11:38:34,128 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:38:34,128 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:38:34,128 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2821 bytes, prompt=4192 chars)
+2026-06-26 11:38:34,128 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:38:48,420 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:38:48,422 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1673 total=3498
+2026-06-26 11:38:48,423 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:38:48,423 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:38:48,424 INFO    agent.main: 04_Sentry.pdf: extracted vendor='functional software, inc. (sentry)' invoice='2026-3391' total=312.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:38:48,424 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:38:48,424 INFO    agent.suppliers: Vendor match: 'functional software, inc. (sentry)' -> matched 'Functional Software, Inc. (Sentry)' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:38:48,424 DEBUG   agent.suppliers: Consistency check vs supplier 'Functional Software, Inc. (Sentry)' (expected currency=USD)
+2026-06-26 11:38:48,424 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Paid — Visa ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 11:38:48,424 WARNING agent.main: 04_Sentry.pdf: duplicate detected (previously: 04_Sentry.pdf)
+2026-06-26 11:38:48,424 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:38:48,424 INFO    agent.main: 04_Sentry.pdf: decision=REVIEW_DUPLICATE (Invoice '2026-3391' from this vendor was already entered (previously: 04_Sentry.pdf).)
+2026-06-26 11:38:48,435 DEBUG   agent.main: 04_Sentry.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\04_Sentry.json
+2026-06-26 11:38:48,438 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:38:48,440 INFO    agent.usage_log: 04_Sentry.pdf: tokens in=1825 out=1673 total=3498 cost=0.023726 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:38:48,441 INFO    agent.main: Processing 05_Communere.pdf (sha256=798925958456..., 2884 bytes)
+2026-06-26 11:38:48,441 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:38:48,441 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:38:48,441 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2884 bytes, prompt=4192 chars)
+2026-06-26 11:38:48,441 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:39:03,100 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:39:03,110 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1467 total=3292
+2026-06-26 11:39:03,121 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:39:03,121 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:39:03,122 INFO    agent.main: 05_Communere.pdf: extracted vendor='communere ltd' invoice='CMN-0091' total=6408.0 GBP (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:39:03,124 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:39:03,124 INFO    agent.suppliers: Vendor match: 'communere ltd' -> matched 'Communere Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:39:03,124 DEBUG   agent.suppliers: Consistency check vs supplier 'Communere Ltd' (expected currency=GBP)
+2026-06-26 11:39:03,124 WARNING agent.main: 05_Communere.pdf: duplicate detected (previously: 05_Communere.pdf)
+2026-06-26 11:39:03,124 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:39:03,124 INFO    agent.main: 05_Communere.pdf: decision=REVIEW_DUPLICATE (Invoice 'CMN-0091' from this vendor was already entered (previously: 05_Communere.pdf).)
+2026-06-26 11:39:03,124 DEBUG   agent.main: 05_Communere.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\05_Communere.json
+2026-06-26 11:39:03,133 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:39:03,136 INFO    agent.usage_log: 05_Communere.pdf: tokens in=1825 out=1467 total=3292 cost=0.021254 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:39:03,136 INFO    agent.main: Processing 06_Northwind.pdf (sha256=5035b41a66aa..., 2943 bytes)
+2026-06-26 11:39:03,137 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:39:03,137 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:39:03,137 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2943 bytes, prompt=4192 chars)
+2026-06-26 11:39:03,138 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:39:16,491 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:39:16,502 WARNING agent.gemini_service: Gemini model=gemini-3.1-pro-preview returned non-JSON: Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 11:39:16,502 WARNING agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): bad JSON - Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 11:39:16,503 INFO    agent.llm_service: Extraction attempt 2: gemini-3.1-pro-preview +repair
+2026-06-26 11:39:16,503 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.3 attempt=1/4 (pdf=2943 bytes, prompt=4369 chars)
+2026-06-26 11:39:16,504 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:39:30,484 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:39:30,509 WARNING agent.gemini_service: Gemini model=gemini-3.1-pro-preview returned non-JSON: Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 974)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 11:39:30,509 WARNING agent.llm_service: Attempt 2 (gemini-3.1-pro-preview +repair): bad JSON - Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 974)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 11:39:30,509 INFO    agent.llm_service: Extraction attempt 3: gemini-3-flash-preview
+2026-06-26 11:39:30,511 DEBUG   agent.gemini_service: Gemini call: model=gemini-3-flash-preview temp=0.0 attempt=1/4 (pdf=2943 bytes, prompt=4192 chars)
+2026-06-26 11:39:30,511 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:39:37,741 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:39:37,756 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3-flash-preview returned 16 JSON field(s); tokens in=1825 out=1477 total=3302
+2026-06-26 11:39:37,756 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:39:37,756 INFO    agent.llm_service: Attempt 3 (gemini-3-flash-preview): accepted
+2026-06-26 11:39:37,757 INFO    agent.main: 06_Northwind.pdf: extracted vendor='northwind office supplies ltd' invoice='7741' total=2199.0 GBP (model=gemini-3-flash-preview, attempts=3)
+2026-06-26 11:39:37,758 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:39:37,758 INFO    agent.suppliers: Vendor match: 'northwind office supplies ltd' -> none (best score 43.6 < floor 70)
+2026-06-26 11:39:37,758 DEBUG   agent.decide: Decision: rule _rule_new_vendor fired -> REVIEW_NEW_VENDOR_SE
+2026-06-26 11:39:37,758 INFO    agent.main: 06_Northwind.pdf: decision=REVIEW_NEW_VENDOR_SE (Vendor 'northwind office supplies ltd' is not on the Approved Supplier List (best match score 43.6).)
+2026-06-26 11:39:37,762 DEBUG   agent.main: 06_Northwind.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\06_Northwind.json
+2026-06-26 11:39:37,762 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:39:37,766 INFO    agent.usage_log: 06_Northwind.pdf: tokens in=1825 out=1477 total=3302 cost=0.004240 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:39:37,766 INFO    agent.main: Processing 07_Atlassian_resend.pdf (sha256=5edfc92c391d..., 2831 bytes)
+2026-06-26 11:39:37,766 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:39:37,766 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:39:37,767 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2831 bytes, prompt=4192 chars)
+2026-06-26 11:39:37,768 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:39:52,901 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:39:52,942 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1719 total=3544
+2026-06-26 11:39:52,942 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 11:39:52,942 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:39:52,942 INFO    agent.main: 07_Atlassian_resend.pdf: extracted vendor='atlassian pty ltd' invoice='AT-558210' total=6875.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:39:52,945 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:39:52,945 INFO    agent.suppliers: Vendor match: 'atlassian pty ltd' -> matched 'Atlassian Pty Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:39:52,945 DEBUG   agent.suppliers: Consistency check vs supplier 'Atlassian Pty Ltd' (expected currency=USD)
+2026-06-26 11:39:52,945 WARNING agent.main: 07_Atlassian_resend.pdf: duplicate detected (previously: 03_Atlassian.pdf)
+2026-06-26 11:39:52,945 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 11:39:52,945 INFO    agent.main: 07_Atlassian_resend.pdf: decision=REVIEW_DUPLICATE (Invoice 'AT-558210' from this vendor was already entered (previously: 03_Atlassian.pdf).)
+2026-06-26 11:39:52,947 DEBUG   agent.main: 07_Atlassian_resend.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\07_Atlassian_resend.json
+2026-06-26 11:39:52,947 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:39:52,950 INFO    agent.usage_log: 07_Atlassian_resend.pdf: tokens in=1825 out=1719 total=3544 cost=0.024278 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:39:52,950 INFO    agent.main: Processing 08_GitHub_missing_number.pdf (sha256=fe51ac677005..., 2813 bytes)
+2026-06-26 11:39:52,950 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 11:39:52,950 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 11:39:52,950 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2813 bytes, prompt=4192 chars)
+2026-06-26 11:39:52,950 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 11:40:09,268 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 11:40:09,273 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1999 total=3824
+2026-06-26 11:40:09,274 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=['invoice_number'] arithmetic_ok=True
+2026-06-26 11:40:09,274 INFO    agent.validate: Guard: missing mandatory field(s) ['invoice_number']
+2026-06-26 11:40:09,274 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 11:40:09,274 INFO    agent.main: 08_GitHub_missing_number.pdf: extracted vendor='github, inc.' invoice='None' total=6555.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 11:40:09,275 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 11:40:09,275 INFO    agent.suppliers: Vendor match: 'github, inc.' -> matched 'GitHub, Inc.' (score 100.0, status=Approved, approved=True)
+2026-06-26 11:40:09,275 DEBUG   agent.suppliers: Consistency check vs supplier 'GitHub, Inc.' (expected currency=USD)
+2026-06-26 11:40:09,275 DEBUG   agent.decide: Decision: rule _rule_incomplete fired -> REVIEW_INCOMPLETE
+2026-06-26 11:40:09,275 INFO    agent.main: 08_GitHub_missing_number.pdf: decision=REVIEW_INCOMPLETE (Mandatory field(s) missing: invoice_number.)
+2026-06-26 11:40:09,286 DEBUG   agent.main: 08_GitHub_missing_number.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\08_GitHub_missing_number.json
+2026-06-26 11:40:09,291 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 11:40:09,294 INFO    agent.usage_log: 08_GitHub_missing_number.pdf: tokens in=1825 out=1999 total=3824 cost=0.027638 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 11:40:09,301 DEBUG   agent.report: Wrote run report -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\run_report.json (by_status={'REVIEW_DUPLICATE': 6, 'REVIEW_NEW_VENDOR_SE': 1, 'REVIEW_INCOMPLETE': 1})
+2026-06-26 11:40:09,301 INFO    agent.main: === run complete: 8 invoice(s), by_status={'REVIEW_DUPLICATE': 6, 'REVIEW_NEW_VENDOR_SE': 1, 'REVIEW_INCOMPLETE': 1} ===
+2026-06-26 12:26:23,578 DEBUG   agent.logging_setup: File logging -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\logs\agent.log
+2026-06-26 12:26:23,578 INFO    agent.main: === invoice-agent run starting ===
+2026-06-26 12:26:23,578 INFO    agent.config: LLM: model=gemini-3.1-pro-preview fallback=gemini-3-flash-preview
+2026-06-26 12:26:23,578 INFO    agent.config: LLM: GEMINI_API_KEY=AIzaSy...kPcs (39 chars) present=True
+2026-06-26 12:26:23,578 DEBUG   agent.config: Retry: max_retries=3 base_delay=2.0s max_repair_attempts=1
+2026-06-26 12:26:23,578 DEBUG   agent.config: Thresholds: confidence=0.8 fuzzy_match=88.0 fuzzy_floor=70.0 arith_tol=0.05
+2026-06-26 12:26:23,578 INFO    agent.config: Odoo: configured=True url=http://localhost:8069 db=huma user=admin password=<set, 5 chars> post_bills=False
+2026-06-26 12:26:23,578 DEBUG   agent.config: Paths: inbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox outputs=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs outbox=D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox ledger=D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json suppliers=D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:26:23,578 INFO    agent.ingest: Scanned inbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox: 8 PDF(s)
+2026-06-26 12:26:23,593 INFO    agent.llm_service: LLMService ready: prompt v1.1.0 (4192 chars)
+2026-06-26 12:26:23,593 DEBUG   agent.ledger: Ledger D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json does not exist yet - starting empty.
+2026-06-26 12:26:23,596 DEBUG   agent.ledger: Ledger loaded: 0 entr(ies) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\store\ledger.json
+2026-06-26 12:26:23,596 INFO    agent.main: Mode: INBOX (D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\inbox) - 8 invoice(s) to process
+2026-06-26 12:26:23,596 INFO    agent.main: Processing 01_AWS.pdf (sha256=6936c180372e..., 3133 bytes)
+2026-06-26 12:26:23,596 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:26:23,596 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:26:26,240 INFO    agent.gemini_service: Creating Gemini client with key=AIzaSy...kPcs (39 chars)
+2026-06-26 12:26:27,037 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=3133 bytes, prompt=4192 chars)
+2026-06-26 12:26:27,037 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:26:51,481 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:26:51,510 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=2707 total=4532
+2026-06-26 12:26:51,514 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:26:51,514 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:26:51,514 INFO    agent.main: 01_AWS.pdf: extracted vendor='amazon web services emea sarl' invoice='EUINGB26-2041785' total=3072.24 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:26:51,525 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:26:51,526 INFO    agent.suppliers: Vendor match: 'amazon web services emea sarl' -> matched 'Amazon Web Services EMEA SARL' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:26:51,526 DEBUG   agent.suppliers: Consistency check vs supplier 'Amazon Web Services EMEA SARL' (expected currency=USD)
+2026-06-26 12:26:51,526 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Charged to card ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 12:26:51,527 DEBUG   agent.decide: Decision: no review rule fired -> AUTO_POST
+2026-06-26 12:26:51,527 INFO    agent.main: 01_AWS.pdf: decision=AUTO_POST (Complete, vendor approved, not a duplicate, confident, arithmetic consistent. Document is already paid (receipt/charged) - bill posted with amount due 0 for the audit trail.)
+2026-06-26 12:26:51,529 DEBUG   agent.main: 01_AWS.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\01_AWS.json
+2026-06-26 12:26:51,530 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:26:51,531 INFO    agent.usage_log: 01_AWS.pdf: tokens in=1825 out=2707 total=4532 cost=0.036134 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:26:51,533 INFO    agent.main: 01_AWS.pdf: AUTO_POST -> outbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\01_AWS.odoo.json
+2026-06-26 12:26:51,536 DEBUG   agent.ledger: Ledger recorded: amazon web services emea sarl::EUINGB26-2041785 (file=01_AWS.pdf)
+2026-06-26 12:26:51,536 DEBUG   agent.main: 01_AWS.pdf: recorded in ledger (amazon web services emea sarl::EUINGB26-2041785)
+2026-06-26 12:26:51,537 INFO    agent.main: Processing 02_GoogleCloud.pdf (sha256=798f87fd9b8d..., 2974 bytes)
+2026-06-26 12:26:51,537 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:26:51,537 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:26:51,538 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2974 bytes, prompt=4192 chars)
+2026-06-26 12:26:51,538 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:27:06,481 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:27:06,492 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1621 total=3446
+2026-06-26 12:27:06,493 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:27:06,494 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:27:06,494 INFO    agent.main: 02_GoogleCloud.pdf: extracted vendor='google cloud emea limited' invoice='3920184473' total=3813.8 EUR (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:27:06,498 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:27:06,498 INFO    agent.suppliers: Vendor match: 'google cloud emea limited' -> matched 'Google Cloud EMEA Limited' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:27:06,499 DEBUG   agent.suppliers: Consistency check vs supplier 'Google Cloud EMEA Limited' (expected currency=EUR)
+2026-06-26 12:27:06,499 DEBUG   agent.decide: Decision: no review rule fired -> AUTO_POST
+2026-06-26 12:27:06,499 INFO    agent.main: 02_GoogleCloud.pdf: decision=AUTO_POST (Complete, vendor approved, not a duplicate, confident, arithmetic consistent.)
+2026-06-26 12:27:06,505 DEBUG   agent.main: 02_GoogleCloud.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\02_GoogleCloud.json
+2026-06-26 12:27:06,506 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:27:06,507 INFO    agent.usage_log: 02_GoogleCloud.pdf: tokens in=1825 out=1621 total=3446 cost=0.023102 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:27:06,510 INFO    agent.main: 02_GoogleCloud.pdf: AUTO_POST -> outbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\02_GoogleCloud.odoo.json
+2026-06-26 12:27:06,513 DEBUG   agent.ledger: Ledger recorded: google cloud emea limited::3920184473 (file=02_GoogleCloud.pdf)
+2026-06-26 12:27:06,513 DEBUG   agent.main: 02_GoogleCloud.pdf: recorded in ledger (google cloud emea limited::3920184473)
+2026-06-26 12:27:06,513 INFO    agent.main: Processing 03_Atlassian.pdf (sha256=bf194840eff0..., 2829 bytes)
+2026-06-26 12:27:06,513 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:27:06,513 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:27:06,514 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2829 bytes, prompt=4192 chars)
+2026-06-26 12:27:06,514 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:27:24,334 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:27:24,338 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=2062 total=3887
+2026-06-26 12:27:24,338 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:27:24,338 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:27:24,339 INFO    agent.main: 03_Atlassian.pdf: extracted vendor='atlassian pty ltd' invoice='AT-558210' total=6875.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:27:24,341 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:27:24,342 INFO    agent.suppliers: Vendor match: 'atlassian pty ltd' -> matched 'Atlassian Pty Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:27:24,342 DEBUG   agent.suppliers: Consistency check vs supplier 'Atlassian Pty Ltd' (expected currency=USD)
+2026-06-26 12:27:24,342 DEBUG   agent.decide: Decision: no review rule fired -> AUTO_POST
+2026-06-26 12:27:24,342 INFO    agent.main: 03_Atlassian.pdf: decision=AUTO_POST (Complete, vendor approved, not a duplicate, confident, arithmetic consistent.)
+2026-06-26 12:27:24,350 DEBUG   agent.main: 03_Atlassian.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\03_Atlassian.json
+2026-06-26 12:27:24,353 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:27:24,357 INFO    agent.usage_log: 03_Atlassian.pdf: tokens in=1825 out=2062 total=3887 cost=0.028394 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:27:24,360 INFO    agent.main: 03_Atlassian.pdf: AUTO_POST -> outbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\03_Atlassian.odoo.json
+2026-06-26 12:27:24,365 DEBUG   agent.ledger: Ledger recorded: atlassian pty ltd::AT-558210 (file=03_Atlassian.pdf)
+2026-06-26 12:27:24,365 DEBUG   agent.main: 03_Atlassian.pdf: recorded in ledger (atlassian pty ltd::AT-558210)
+2026-06-26 12:27:24,365 INFO    agent.main: Processing 04_Sentry.pdf (sha256=ba549681992d..., 2821 bytes)
+2026-06-26 12:27:24,365 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:27:24,365 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:27:24,366 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2821 bytes, prompt=4192 chars)
+2026-06-26 12:27:24,366 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:27:40,525 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:27:40,536 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1892 total=3717
+2026-06-26 12:27:40,537 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:27:40,537 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:27:40,537 INFO    agent.main: 04_Sentry.pdf: extracted vendor='functional software, inc. (sentry)' invoice='2026-3391' total=312.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:27:40,541 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:27:40,542 INFO    agent.suppliers: Vendor match: 'functional software, inc. (sentry)' -> matched 'Functional Software, Inc. (Sentry)' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:27:40,542 DEBUG   agent.suppliers: Consistency check vs supplier 'Functional Software, Inc. (Sentry)' (expected currency=USD)
+2026-06-26 12:27:40,542 INFO    agent.suppliers: Consistency: soft warning(s) ["payment terms 'Paid — Visa ending 4421' differ from the registered default 'Card on file'"]
+2026-06-26 12:27:40,543 DEBUG   agent.decide: Decision: no review rule fired -> AUTO_POST
+2026-06-26 12:27:40,543 INFO    agent.main: 04_Sentry.pdf: decision=AUTO_POST (Complete, vendor approved, not a duplicate, confident, arithmetic consistent. Document is already paid (receipt/charged) - bill posted with amount due 0 for the audit trail.)
+2026-06-26 12:27:40,550 DEBUG   agent.main: 04_Sentry.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\04_Sentry.json
+2026-06-26 12:27:40,554 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:27:40,558 INFO    agent.usage_log: 04_Sentry.pdf: tokens in=1825 out=1892 total=3717 cost=0.026354 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:27:40,562 INFO    agent.main: 04_Sentry.pdf: AUTO_POST -> outbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\04_Sentry.odoo.json
+2026-06-26 12:27:40,569 DEBUG   agent.ledger: Ledger recorded: functional software, inc. (sentry)::2026-3391 (file=04_Sentry.pdf)
+2026-06-26 12:27:40,569 DEBUG   agent.main: 04_Sentry.pdf: recorded in ledger (functional software, inc. (sentry)::2026-3391)
+2026-06-26 12:27:40,569 INFO    agent.main: Processing 05_Communere.pdf (sha256=798925958456..., 2884 bytes)
+2026-06-26 12:27:40,569 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:27:40,570 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:27:40,570 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2884 bytes, prompt=4192 chars)
+2026-06-26 12:27:40,570 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:27:54,138 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:27:54,140 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1542 total=3367
+2026-06-26 12:27:54,140 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:27:54,140 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:27:54,141 INFO    agent.main: 05_Communere.pdf: extracted vendor='communere ltd' invoice='CMN-0091' total=6408.0 GBP (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:27:54,145 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:27:54,145 INFO    agent.suppliers: Vendor match: 'communere ltd' -> matched 'Communere Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:27:54,146 DEBUG   agent.suppliers: Consistency check vs supplier 'Communere Ltd' (expected currency=GBP)
+2026-06-26 12:27:54,146 DEBUG   agent.decide: Decision: no review rule fired -> AUTO_POST
+2026-06-26 12:27:54,146 INFO    agent.main: 05_Communere.pdf: decision=AUTO_POST (Complete, vendor approved, not a duplicate, confident, arithmetic consistent.)
+2026-06-26 12:27:54,149 DEBUG   agent.main: 05_Communere.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\05_Communere.json
+2026-06-26 12:27:54,152 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:27:54,174 INFO    agent.usage_log: 05_Communere.pdf: tokens in=1825 out=1542 total=3367 cost=0.022154 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:27:54,176 INFO    agent.main: 05_Communere.pdf: AUTO_POST -> outbox D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\05_Communere.odoo.json
+2026-06-26 12:27:54,181 DEBUG   agent.ledger: Ledger recorded: communere ltd::CMN-0091 (file=05_Communere.pdf)
+2026-06-26 12:27:54,181 DEBUG   agent.main: 05_Communere.pdf: recorded in ledger (communere ltd::CMN-0091)
+2026-06-26 12:27:54,181 INFO    agent.main: Processing 06_Northwind.pdf (sha256=5035b41a66aa..., 2943 bytes)
+2026-06-26 12:27:54,181 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:27:54,181 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:27:54,181 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2943 bytes, prompt=4192 chars)
+2026-06-26 12:27:54,181 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:28:07,287 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:28:07,295 WARNING agent.gemini_service: Gemini model=gemini-3.1-pro-preview returned non-JSON: Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 12:28:07,295 WARNING agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): bad JSON - Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 12:28:07,295 INFO    agent.llm_service: Extraction attempt 2: gemini-3.1-pro-preview +repair
+2026-06-26 12:28:07,295 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.3 attempt=1/4 (pdf=2943 bytes, prompt=4369 chars)
+2026-06-26 12:28:07,295 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:28:20,696 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:28:20,696 WARNING agent.gemini_service: Gemini model=gemini-3.1-pro-preview returned non-JSON: Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 12:28:20,696 WARNING agent.llm_service: Attempt 2 (gemini-3.1-pro-preview +repair): bad JSON - Model output was not valid JSON (Expecting ',' delimiter: line 41 column 4 (char 983)): '{\n  "document_type": "invoice",\n  "vendor_name": "northwind office supplies ltd",\n  "vendor_legal_name": "northwind office supplies ltd",\n  "vendor_tax_id": "GB 712 9981 04",\n  "invoice_number": "7741'
+2026-06-26 12:28:20,696 INFO    agent.llm_service: Extraction attempt 3: gemini-3-flash-preview
+2026-06-26 12:28:20,696 DEBUG   agent.gemini_service: Gemini call: model=gemini-3-flash-preview temp=0.0 attempt=1/4 (pdf=2943 bytes, prompt=4192 chars)
+2026-06-26 12:28:20,696 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:28:28,164 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:28:28,170 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3-flash-preview returned 16 JSON field(s); tokens in=1825 out=1417 total=3242
+2026-06-26 12:28:28,170 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:28:28,171 INFO    agent.llm_service: Attempt 3 (gemini-3-flash-preview): accepted
+2026-06-26 12:28:28,171 INFO    agent.main: 06_Northwind.pdf: extracted vendor='northwind office supplies ltd' invoice='7741' total=2199.0 GBP (model=gemini-3-flash-preview, attempts=3)
+2026-06-26 12:28:28,176 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:28:28,177 INFO    agent.suppliers: Vendor match: 'northwind office supplies ltd' -> none (best score 43.6 < floor 70)
+2026-06-26 12:28:28,177 DEBUG   agent.decide: Decision: rule _rule_new_vendor fired -> REVIEW_NEW_VENDOR_SE
+2026-06-26 12:28:28,177 INFO    agent.main: 06_Northwind.pdf: decision=REVIEW_NEW_VENDOR_SE (Vendor 'northwind office supplies ltd' is not on the Approved Supplier List (best match score 43.6).)
+2026-06-26 12:28:28,185 DEBUG   agent.main: 06_Northwind.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\06_Northwind.json
+2026-06-26 12:28:28,189 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:28:28,193 INFO    agent.usage_log: 06_Northwind.pdf: tokens in=1825 out=1417 total=3242 cost=0.004090 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:28:28,193 INFO    agent.main: Processing 07_Atlassian_resend.pdf (sha256=5edfc92c391d..., 2831 bytes)
+2026-06-26 12:28:28,193 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:28:28,193 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:28:28,193 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2831 bytes, prompt=4192 chars)
+2026-06-26 12:28:28,193 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:28:42,826 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:28:42,836 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1719 total=3544
+2026-06-26 12:28:42,837 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=[] arithmetic_ok=True
+2026-06-26 12:28:42,838 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:28:42,839 INFO    agent.main: 07_Atlassian_resend.pdf: extracted vendor='atlassian pty ltd' invoice='AT-558210' total=6875.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:28:42,842 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:28:42,843 INFO    agent.suppliers: Vendor match: 'atlassian pty ltd' -> matched 'Atlassian Pty Ltd' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:28:42,844 DEBUG   agent.suppliers: Consistency check vs supplier 'Atlassian Pty Ltd' (expected currency=USD)
+2026-06-26 12:28:42,844 WARNING agent.main: 07_Atlassian_resend.pdf: duplicate detected (previously: 03_Atlassian.pdf)
+2026-06-26 12:28:42,845 DEBUG   agent.decide: Decision: rule _rule_duplicate fired -> REVIEW_DUPLICATE
+2026-06-26 12:28:42,845 INFO    agent.main: 07_Atlassian_resend.pdf: decision=REVIEW_DUPLICATE (Invoice 'AT-558210' from this vendor was already entered (previously: 03_Atlassian.pdf).)
+2026-06-26 12:28:42,847 DEBUG   agent.main: 07_Atlassian_resend.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\07_Atlassian_resend.json
+2026-06-26 12:28:42,848 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:28:42,848 INFO    agent.usage_log: 07_Atlassian_resend.pdf: tokens in=1825 out=1719 total=3544 cost=0.024278 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:28:42,848 INFO    agent.main: Processing 08_GitHub_missing_number.pdf (sha256=fe51ac677005..., 2813 bytes)
+2026-06-26 12:28:42,848 DEBUG   agent.llm_service: Extraction plan (4 step(s)): ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview+repair', 'gemini-3-flash-preview', 'gemini-3-flash-preview+repair']
+2026-06-26 12:28:42,848 INFO    agent.llm_service: Extraction attempt 1: gemini-3.1-pro-preview
+2026-06-26 12:28:42,852 DEBUG   agent.gemini_service: Gemini call: model=gemini-3.1-pro-preview temp=0.0 attempt=1/4 (pdf=2813 bytes, prompt=4192 chars)
+2026-06-26 12:28:42,852 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+2026-06-26 12:28:58,923 INFO    httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent "HTTP/1.1 200 OK"
+2026-06-26 12:28:58,930 DEBUG   agent.gemini_service: Gemini call ok: model=gemini-3.1-pro-preview returned 16 JSON field(s); tokens in=1825 out=1623 total=3448
+2026-06-26 12:28:58,930 DEBUG   agent.validate: Guard: parsed=True retryable=False hard_errors=[] missing=['invoice_number'] arithmetic_ok=True
+2026-06-26 12:28:58,936 INFO    agent.validate: Guard: missing mandatory field(s) ['invoice_number']
+2026-06-26 12:28:58,937 INFO    agent.llm_service: Attempt 1 (gemini-3.1-pro-preview): accepted
+2026-06-26 12:28:58,937 INFO    agent.main: 08_GitHub_missing_number.pdf: extracted vendor='github, inc.' invoice='None' total=6555.0 USD (model=gemini-3.1-pro-preview, attempts=1)
+2026-06-26 12:28:58,941 DEBUG   agent.suppliers: Loaded 11 approved supplier(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\approved_suppliers.csv
+2026-06-26 12:28:58,941 INFO    agent.suppliers: Vendor match: 'github, inc.' -> matched 'GitHub, Inc.' (score 100.0, status=Approved, approved=True)
+2026-06-26 12:28:58,941 DEBUG   agent.suppliers: Consistency check vs supplier 'GitHub, Inc.' (expected currency=USD)
+2026-06-26 12:28:58,942 DEBUG   agent.decide: Decision: rule _rule_incomplete fired -> REVIEW_INCOMPLETE
+2026-06-26 12:28:58,943 INFO    agent.main: 08_GitHub_missing_number.pdf: decision=REVIEW_INCOMPLETE (Mandatory field(s) missing: invoice_number.)
+2026-06-26 12:28:58,945 DEBUG   agent.main: 08_GitHub_missing_number.pdf: wrote result -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\08_GitHub_missing_number.json
+2026-06-26 12:28:58,947 DEBUG   agent.cost: Loaded pricing for 7 model(s) from D:\Karan\zcode\odoo proj\odoo-invoice-agent\data\model_pricing.csv
+2026-06-26 12:28:58,948 INFO    agent.usage_log: 08_GitHub_missing_number.pdf: tokens in=1825 out=1623 total=3448 cost=0.023126 USD (priced=PARTIAL) -> token_usage.csv
+2026-06-26 12:28:58,950 DEBUG   agent.report: Wrote run report -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\run_report.json (by_status={'AUTO_POST': 5, 'REVIEW_NEW_VENDOR_SE': 1, 'REVIEW_DUPLICATE': 1, 'REVIEW_INCOMPLETE': 1})
+2026-06-26 12:28:58,950 INFO    agent.main: === run complete: 8 invoice(s), by_status={'AUTO_POST': 5, 'REVIEW_NEW_VENDOR_SE': 1, 'REVIEW_DUPLICATE': 1, 'REVIEW_INCOMPLETE': 1} ===
+2026-06-26 12:28:58,954 INFO    agent.review_queue: Review queue: 3 invoice(s) need review -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outputs\review_queue.csv
+2026-06-26 12:28:59,097 INFO    agent.main: Odoo: 5 bill(s) in outbox to post (5 new this run, 0 carried over).
+2026-06-26 12:28:59,112 INFO    odoo.odoo_writer: Connecting to Odoo at http://localhost:8069 (db=huma, user=admin)
+2026-06-26 12:28:59,516 INFO    odoo.odoo_writer: Connected to Odoo (uid=2)
+2026-06-26 12:28:59,516 INFO    agent.main: Odoo connected - posting 5 bill(s) (mode=DRAFT)...
+2026-06-26 12:28:59,522 INFO    odoo.odoo_writer: Posting bill: file=01_AWS.odoo.json vendor='amazon web services emea sarl' ref=EUINGB26-2041785
+2026-06-26 12:28:59,894 DEBUG   odoo.odoo_writer: Resolved partner 'amazon web services emea sarl' -> id=7
+2026-06-26 12:28:59,937 INFO    odoo.odoo_writer: Skipping 01_AWS.odoo.json: bill already exists (move_id=6, ref=EUINGB26-2041785)
+2026-06-26 12:28:59,937 DEBUG   odoo.odoo_writer: Archived posted payload 01_AWS.odoo.json -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\posted\01_AWS.odoo.json
+2026-06-26 12:28:59,959 INFO    odoo.odoo_writer: Posting bill: file=02_GoogleCloud.odoo.json vendor='google cloud emea limited' ref=3920184473
+2026-06-26 12:28:59,978 DEBUG   odoo.odoo_writer: Resolved partner 'google cloud emea limited' -> id=8
+2026-06-26 12:28:59,999 INFO    odoo.odoo_writer: Skipping 02_GoogleCloud.odoo.json: bill already exists (move_id=7, ref=3920184473)
+2026-06-26 12:29:00,001 DEBUG   odoo.odoo_writer: Archived posted payload 02_GoogleCloud.odoo.json -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\posted\02_GoogleCloud.odoo.json
+2026-06-26 12:29:00,015 INFO    odoo.odoo_writer: Posting bill: file=03_Atlassian.odoo.json vendor='atlassian pty ltd' ref=AT-558210
+2026-06-26 12:29:00,037 DEBUG   odoo.odoo_writer: Resolved partner 'atlassian pty ltd' -> id=9
+2026-06-26 12:29:00,054 INFO    odoo.odoo_writer: Skipping 03_Atlassian.odoo.json: bill already exists (move_id=8, ref=AT-558210)
+2026-06-26 12:29:00,054 DEBUG   odoo.odoo_writer: Archived posted payload 03_Atlassian.odoo.json -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\posted\03_Atlassian.odoo.json
+2026-06-26 12:29:00,076 INFO    odoo.odoo_writer: Posting bill: file=04_Sentry.odoo.json vendor='functional software, inc. (sentry)' ref=2026-3391
+2026-06-26 12:29:00,095 DEBUG   odoo.odoo_writer: Resolved partner 'functional software, inc. (sentry)' -> id=10
+2026-06-26 12:29:00,114 INFO    odoo.odoo_writer: Skipping 04_Sentry.odoo.json: bill already exists (move_id=9, ref=2026-3391)
+2026-06-26 12:29:00,120 DEBUG   odoo.odoo_writer: Archived posted payload 04_Sentry.odoo.json -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\posted\04_Sentry.odoo.json
+2026-06-26 12:29:00,137 INFO    odoo.odoo_writer: Posting bill: file=05_Communere.odoo.json vendor='communere ltd' ref=CMN-0091
+2026-06-26 12:29:00,158 DEBUG   odoo.odoo_writer: Resolved partner 'communere ltd' -> id=11
+2026-06-26 12:29:00,175 INFO    odoo.odoo_writer: Skipping 05_Communere.odoo.json: bill already exists (move_id=10, ref=CMN-0091)
+2026-06-26 12:29:00,181 DEBUG   odoo.odoo_writer: Archived posted payload 05_Communere.odoo.json -> D:\Karan\zcode\odoo proj\odoo-invoice-agent\outbox\posted\05_Communere.odoo.json
+2026-06-26 12:29:00,181 INFO    agent.main: Odoo post complete: by_status={'skipped_duplicate': 5}
